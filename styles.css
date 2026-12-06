@@ -51,7 +51,7 @@ h1,h2,h3{line-height:1.2;letter-spacing:-.02em;font-weight:800}
 
 /* virtual card */
 .vcard{position:relative;border-radius:16px;padding:20px;color:#fff;background:linear-gradient(135deg,#1f2937,#0b1220);border:1px solid var(--border2);overflow:hidden;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
-.vcard::after{content:"VIRTUAL · RP · NOT REAL";position:absolute;top:12px;right:-28px;transform:rotate(35deg);background:var(--gold);color:#111;font-size:9px;font-weight:800;padding:3px 30px;letter-spacing:.05em}
+.vcard::after{content:"RP · VIRTUAL";position:absolute;top:12px;right:-24px;transform:rotate(35deg);background:rgba(139,92,246,.85);color:#fff;font-size:9px;font-weight:800;padding:3px 30px;letter-spacing:.05em}
 .vcard .chip{width:38px;height:28px;border-radius:6px;background:linear-gradient(135deg,#f5b942,#d9a52e)}
 .vcard .num{font-family:"Courier New",monospace;font-size:18px;letter-spacing:.12em;margin:14px 0 8px}
 .vcard .row{display:flex;justify-content:space-between;font-size:12px;opacity:.85}
