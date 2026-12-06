@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Virtual RP — виртуальный ролевой банк</title>
-  <meta name="description" content="Virtual RP: виртуальный ролевой банк. Аккаунты, виртуальные карты, валюта RP, работы, админ-панель. Демо без бэкенда; всё виртуально, без реальных денег; данные в вашем браузере.">
+  <meta name="description" content="Virtual RP: виртуальный ролевой банк. Аккаунты, виртуальные карты, валюта RP, работы, игры с монетами, топы, админ-панель. Демо без бэкенда; всё виртуально; данные в вашем браузере.">
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="dark">
   <link rel="stylesheet" href="styles.css">
@@ -25,16 +25,13 @@
 
     <!-- ===================== Гость: описание + 2 кнопки =================== -->
     <div id="guestView">
-
-      <!-- СВЕРХУ: что здесь (коротко, честно) + только 2 кнопки -->
       <section class="card mb" style="text-align:center; padding:34px 22px;">
         <span class="eyebrow">Virtual RP</span>
         <h1 style="margin-bottom:10px;">Виртуальный ролевой банк</h1>
         <p class="lead" style="max-width:640px;margin:0 auto 20px;">
-          Здесь можно создать аккаунт, получить <b>виртуальную карту</b>, управлять виртуальным балансом
-          в валюте <b>RP</b>, создавать <b>работы</b> и пользоваться <b>админ-панелью</b>.
-          Это <b>демо без бэкенда</b>: всё <b>виртуально</b>, <b>не реальные деньги и карты</b>,
-          данные хранятся только в вашем браузере. Подробности — в <code>README.md</code> в репозитории.
+          Создайте аккаунт, получите <b>виртуальную карту</b>, управляйте виртуальным балансом в валюте <b>RP</b>,
+          создавайте <b>работы</b>, играйте в <b>игры за монеты</b>, смотрите <b>топы</b>. У админа — всё то же + <b>админ-панель</b> и <b>∞ RP</b>.
+          Это <b>демо без бэкенда</b>: всё <b>виртуально</b>, <b>не реальные деньги и карты</b>, данные только в вашем браузере. Подробности — в <code>README.md</code>.
         </p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
           <a class="btn btn-primary" href="#register">Регистрация</a>
@@ -43,10 +40,8 @@
       </section>
 
       <div class="grid grid-2">
-        <!-- Регистрация -->
         <article class="card" id="register">
-          <span class="eyebrow">Регистрация</span>
-          <h2 style="margin-bottom:14px;">Создать аккаунт</h2>
+          <span class="eyebrow">Регистрация</span><h2 style="margin-bottom:14px;">Создать аккаунт</h2>
           <form class="form" id="regForm" novalidate>
             <div class="field"><label for="regUser">Имя пользователя</label><input class="input" id="regUser" name="username" type="text" autocomplete="username" placeholder="например, matvey" required></div>
             <div class="field"><label for="regPass">Пароль</label><input class="input" id="regPass" name="password" type="password" autocomplete="new-password" placeholder="минимум 4 символа" minlength="4" required></div>
@@ -54,11 +49,8 @@
             <p class="msg" id="regMsg" role="status" aria-live="polite"></p>
           </form>
         </article>
-
-        <!-- Вход -->
         <article class="card" id="login">
-          <span class="eyebrow">Вход</span>
-          <h2 style="margin-bottom:14px;">Войти</h2>
+          <span class="eyebrow">Вход</span><h2 style="margin-bottom:14px;">Войти</h2>
           <form class="form" id="loginForm" novalidate>
             <div class="field"><label for="loginUser">Имя пользователя</label><input class="input" id="loginUser" name="username" type="text" autocomplete="username" placeholder="admin" required></div>
             <div class="field"><label for="loginPass">Пароль</label><input class="input" id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="пароль" required></div>
@@ -75,23 +67,77 @@
 
       <!-- Мои карты -->
       <section class="card mb">
-        <span class="eyebrow">Мои виртуальные карты</span>
-        <h2 style="margin-bottom:14px;">Мой баланс</h2>
+        <span class="eyebrow">Мои виртуальные карты</span><h2 style="margin-bottom:14px;">Мой баланс</h2>
         <div class="grid grid-2" id="myCards"></div>
+      </section>
+
+      <!-- Профиль / статистика / ачивки / ежедневный бонус -->
+      <section class="card mb">
+        <span class="eyebrow">Профиль</span><h2 style="margin-bottom:14px;">Моя статистика</h2>
+        <div class="grid grid-3 mb" id="myStats"></div>
+        <div class="mb" id="myBadges"></div>
+        <button class="btn btn-primary" id="dailyBtn" type="button">Получить ежедневный бонус</button>
+      </section>
+
+      <!-- Перевод -->
+      <section class="card mb">
+        <span class="eyebrow">Перевод</span><h2 style="margin-bottom:14px;">Перевести RP другому</h2>
+        <form class="form" id="transferForm" novalidate style="max-width:560px;">
+          <div class="field"><label for="transferTo">Получатель</label><select id="transferTo"></select></div>
+          <div class="field"><label for="transferAmount">Сумма (RP)</label><input class="input" id="transferAmount" type="number" min="0.01" step="0.01" placeholder="10" required></div>
+          <button class="btn btn-primary" type="submit">Перевести</button>
+        </form>
+      </section>
+
+      <!-- Игры за монеты (НЕ ставки) -->
+      <section class="card mb">
+        <span class="eyebrow">Игры · начисляют RP · не ставки</span><h2 style="margin-bottom:6px;">Игры за монеты</h2>
+        <p class="lead mb" style="font-size:14px;">Игры <b>не берут</b> твои монеты, не реальные деньги. За победу/выполнение начисляется виртуальный <b>RP</b>.</p>
+        <div class="grid grid-3">
+
+          <!-- Кликер -->
+          <article class="card">
+            <h3 style="margin-bottom:8px;">🖱️ Кликер</h3>
+            <p class="dim mb">Накликай <span id="gameClickCount">0 / 20</span> → +25 RP</p>
+            <button class="btn btn-primary btn-block" id="gameClickBtn" type="button">Клик!</button>
+            <p class="msg" id="gameClickMsg"></p>
+          </article>
+
+          <!-- Угадай число -->
+          <article class="card">
+            <h3 style="margin-bottom:8px;">🔢 Угадай число</h3>
+            <p class="dim mb">1…100, выигрыш +50 RP. Без ставок.</p>
+            <form class="form" id="guessForm" novalidate>
+              <input class="input" id="guessInput" type="number" min="1" max="100" placeholder="твоё число" required>
+              <button class="btn btn-primary btn-block" type="submit">Проверить</button>
+            </form>
+            <p class="msg" id="guessMsg"></p>
+          </article>
+
+          <!-- Быстрая математика -->
+          <article class="card">
+            <h3 style="margin-bottom:8px;">➗ Быстрая математика</h3>
+            <p class="dim mb">Верный ответ +15 RP.</p>
+            <p style="font-size:20px;font-weight:800;margin-bottom:8px;" id="mathProblem">? + ? = ?</p>
+            <form class="form" id="mathForm" novalidate>
+              <input class="input" id="mathInput" type="number" placeholder="ответ" required>
+              <button class="btn btn-primary btn-block" type="submit">Ответить</button>
+            </form>
+            <p class="msg" id="mathMsg"></p>
+          </article>
+        </div>
       </section>
 
       <!-- Работы -->
       <section class="card mb">
-        <span class="eyebrow">Работы (RP)</span>
-        <h2 style="margin-bottom:14px;">Доступные работы</h2>
+        <span class="eyebrow">Работы (RP)</span><h2 style="margin-bottom:14px;">Доступные работы</h2>
         <p class="lead mb" style="font-size:14px;">Виртуальные задания с виртуальной наградой в RP.</p>
         <div id="jobsList"></div>
       </section>
 
       <!-- Создать работу -->
       <section class="card mb">
-        <span class="eyebrow">Создать работу</span>
-        <h2 style="margin-bottom:14px;">Новая работа (RP)</h2>
+        <span class="eyebrow">Создать работу</span><h2 style="margin-bottom:14px;">Новая работа (RP)</h2>
         <form class="form" id="jobForm" novalidate style="max-width:560px;">
           <div class="field"><label for="jobTitle">Название</label><input class="input" id="jobTitle" name="title" type="text" placeholder="например, Доставка посылок" required></div>
           <div class="field"><label for="jobDesc">Описание</label><textarea class="input" id="jobDesc" name="description" rows="2" placeholder="что нужно сделать (виртуально)"></textarea></div>
@@ -100,19 +146,24 @@
         </form>
       </section>
 
+      <!-- Топы -->
+      <section class="card mb">
+        <span class="eyebrow">Таблицы · кто больше</span><h2 style="margin-bottom:14px;">Топы</h2>
+        <div class="grid grid-2" id="leaderboards"></div>
+      </section>
+
       <!-- Мои операции -->
       <section class="card mb">
-        <span class="eyebrow">История</span>
-        <h2 style="margin-bottom:14px;">Мои операции</h2>
+        <span class="eyebrow">История</span><h2 style="margin-bottom:14px;">Мои операции</h2>
         <div id="myTx"></div>
       </section>
 
       <!-- ============================= АДМИН ============================= -->
       <div id="adminView" hidden class="admin-only">
-        <span class="eyebrow" style="background:rgba(139,92,246,.15);">Админ-панель · admin</span>
+        <span class="eyebrow" style="background:rgba(139,92,246,.15);">Админ-панель · admin · ∞</span>
         <h2 style="margin:10px 0 14px;">Админ-панель</h2>
+        <p class="dim mb">У админа всё как у обычного + панель + <b>∞ RP</b>. Виртуально, в этом браузере.</p>
 
-        <!-- Пополнить баланс любой карты -->
         <article class="card mb">
           <h3 style="margin-bottom:10px;">Пополнить баланс любой карты</h3>
           <form class="form" id="topupForm" novalidate style="max-width:560px;">
@@ -123,23 +174,9 @@
           </form>
         </article>
 
-        <!-- Балансы всех карт -->
-        <article class="card mb">
-          <h3 style="margin-bottom:10px;">Балансы всех карт</h3>
-          <div id="allCards"></div>
-        </article>
-
-        <!-- Все пользователи -->
-        <article class="card mb">
-          <h3 style="margin-bottom:10px;">Все пользователи</h3>
-          <div id="allUsers"></div>
-        </article>
-
-        <!-- Все операции -->
-        <article class="card">
-          <h3 style="margin-bottom:10px;">Все операции</h3>
-          <div id="allTx"></div>
-        </article>
+        <article class="card mb"><h3 style="margin-bottom:10px;">Балансы всех карт</h3><div id="allCards"></div></article>
+        <article class="card mb"><h3 style="margin-bottom:10px;">Все пользователи</h3><div id="allUsers"></div></article>
+        <article class="card"><h3 style="margin-bottom:10px;">Все операции</h3><div id="allTx"></div></article>
       </div>
 
     </div>
