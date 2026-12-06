@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual RP — виртуальный RP-банк (не реальные деньги)</title>
+  <meta name="description" content="Виртуальная ролевая (RP) система: аккаунты, виртуальные карты, виртуальные балансы, работы, админ-панель. НЕ реальные деньги, НЕ настоящие карты, НЕ банк.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- ВЕРХНЯЯ ПЛАШКА: честная пометка -->
+  <div class="banner">⚠️ Виртуальное RP · НЕ реальные деньги · НЕ настоящие карты · НЕ банк · НЕ реальная безопасность · только в этом браузере</div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="#top"><span class="mark">🎭</span> Virtual RP</a>
+      <span class="spacer"></span>
+      <span class="chip" id="who"></span>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Выйти</button>
+    </div>
+  </header>
+
+  <main class="container section" id="top">
+
+    <div class="notice danger">
+      <b>Это виртуальная игрушка (RP).</b> Карты и балансы <b>виртуальные</b>, валюта <b>RP</b>, никаких <b>реальных денег</b>, реальных карт, реальных работ и платежей. Не использовать как банковский документ/квитанцию. Данные хранятся <b>только в <code>localStorage</code> этого браузера</b>, никуда не отправляются. Это <b>не</b> настоящая система безопасности.
+    </div>
+
+    <!-- ===================== Гость: регистрация/вход ===================== -->
+    <div id="guestView">
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="eyebrow">Регистрация</span>
+          <h2 style="margin-bottom:14px;">Создать аккаунт</h2>
+          <form class="form" id="regForm" novalidate>
+            <div class="field"><label for="regUser">Имя пользователя</label><input class="input" id="regUser" name="username" type="text" autocomplete="username" placeholder="например, matvey" required></div>
+            <div class="field"><label for="regPass">Пароль</label><input class="input" id="regPass" name="password" type="password" autocomplete="new-password" placeholder="минимум 4 символа" minlength="4" required></div>
+            <button class="btn btn-primary btn-block" type="submit">Зарегистрироваться</button>
+            <p class="msg" id="regMsg" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">Вход</span>
+          <h2 style="margin-bottom:14px;">Войти</h2>
+          <form class="form" id="loginForm" novalidate>
+            <div class="field"><label for="loginUser">Имя пользователя</label><input class="input" id="loginUser" name="username" type="text" autocomplete="username" placeholder="admin" required></div>
+            <div class="field"><label for="loginPass">Пароль</label><input class="input" id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="пароль" required></div>
+            <button class="btn btn-primary btn-block" type="submit">Войти</button>
+            <p class="msg" id="loginMsg" role="status" aria-live="polite"></p>
+          </form>
+          <p class="dim mt">Админ-демо: логин <b>admin</b>, пароль <b>matvey123</b>. Пароль слабый и хранится в коде/браузере — <b>не настоящая безопасность</b>.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- ============================= Приложение =========================== -->
+    <div id="appView" hidden>
+
+      <!-- Мои карты -->
+      <section class="card mb">
+        <span class="eyebrow">Мои виртуальные карты</span>
+        <h2 style="margin-bottom:14px;">Мой баланс</h2>
+        <div class="grid grid-2" id="myCards"></div>
+      </section>
+
+      <!-- Работы -->
+      <section class="card mb">
+        <span class="eyebrow">Работы (RP)</span>
+        <h2 style="margin-bottom:14px;">Доступные работы</h2>
+        <p class="lead mb" style="font-size:14px;">Виртуальные задания с виртуальной наградой в RP. Не реальные работы и не реальный доход.</p>
+        <div id="jobsList"></div>
+      </section>
+
+      <!-- Создать работу -->
+      <section class="card mb">
+        <span class="eyebrow">Создать работу</span>
+        <h2 style="margin-bottom:14px;">Новая работа (RP)</h2>
+        <form class="form" id="jobForm" novalidate style="max-width:560px;">
+          <div class="field"><label for="jobTitle">Название</label><input class="input" id="jobTitle" name="title" type="text" placeholder="например, Доставка посылок" required></div>
+          <div class="field"><label for="jobDesc">Описание</label><textarea class="input" id="jobDesc" name="description" rows="2" placeholder="что нужно сделать (виртуально)"></textarea></div>
+          <div class="field"><label for="jobReward">Награда (RP)</label><input class="input" id="jobReward" name="reward" type="number" min="0" step="0.01" value="100"></div>
+          <button class="btn btn-primary" type="submit">Создать работу</button>
+        </form>
+      </section>
+
+      <!-- Мои операции -->
+      <section class="card mb">
+        <span class="eyebrow">История</span>
+        <h2 style="margin-bottom:14px;">Мои операции</h2>
+        <div id="myTx"></div>
+      </section>
+
+      <!-- ============================= АДМИН ============================= -->
+      <div id="adminView" hidden class="admin-only">
+        <span class="eyebrow" style="background:rgba(139,92,246,.15);">Админ-панель · admin</span>
+        <h2 style="margin:10px 0 4px;">Админ-панель</h2>
+        <p class="dim mb">Виртуальное управление. Не реальный банк. Клиентская проверка — <b>не настоящая безопасность</b>.</p>
+
+        <!-- Пополнить баланс любой карты -->
+        <article class="card mb">
+          <h3 style="margin-bottom:10px;">Пополнить баланс любой карты</h3>
+          <form class="form" id="topupForm" novalidate style="max-width:560px;">
+            <div class="field"><label for="topupCard">Карта</label><select id="topupCard"></select></div>
+            <div class="field"><label for="topupAmount">Сумма пополнения (RP)</label><input class="input" id="topupAmount" type="number" min="0.01" step="0.01" placeholder="100" required></div>
+            <div class="field"><label for="topupNote">Заметка</label><input class="input" id="topupNote" type="text" placeholder="например, бонус RP"></div>
+            <button class="btn btn-primary" type="submit">Пополнить (виртуально)</button>
+          </form>
+        </article>
+
+        <!-- Балансы всех карт -->
+        <article class="card mb">
+          <h3 style="margin-bottom:10px;">Балансы всех карт</h3>
+          <div id="allCards"></div>
+        </article>
+
+        <!-- Все пользователи -->
+        <article class="card mb">
+          <h3 style="margin-bottom:10px;">Все пользователи</h3>
+          <div id="allUsers"></div>
+        </article>
+
+        <!-- Все операции -->
+        <article class="card">
+          <h3 style="margin-bottom:10px;">Все операции</h3>
+          <div id="allTx"></div>
+        </article>
+      </div>
+
+    </div>
+
+    <p class="dim mt" style="text-align:center;">Virtual RP · демо · без бэкенда · не реальный банк · данные только в вашем браузере</p>
+  </main>
+
+</body>
+</html>
